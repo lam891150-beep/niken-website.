@@ -10,7 +10,7 @@ const products = [
 ];
 const money = n => new Intl.NumberFormat("vi-VN").format(n) + "₫";
 const readCart = () => { try{return JSON.parse(localStorage.getItem("niken-cart")||"[]")}catch{return []} };
-const saveCart = cart => {localStorage.setItem("niken-cart",JSON.stringify(cart));updateCartCount()};
+const saveCart = cart => {localStorage.setItem("niken-cart",JSON.stringify(cart));updateCartCount();renderCartPreview()};
 function updateCartCount(){
   const count=readCart().reduce((sum,item)=>sum+item.qty,0);
   document.querySelectorAll("[data-cart-count]").forEach(el=>el.textContent=count);
